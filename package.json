@@ -1,0 +1,47 @@
+{
+  "name": "commit-bot",
+  "displayName": "CommitBot",
+  "description": "This VS Code extension helps developers automatically generate and validate Git commit messages based on team conventions and Jira task integration. It ensures every commit follows a consistent format by enforcing predefined prefixes such as feat, fix, refactor, chore, update, remove, and doc, with optional scopes like (ui) or (api). The extension also detects the Jira task ID from the branch name and appends it to the commit message, ensuring each commit is properly linked to the corresponding task. By combining automation with validation, it reduces human error, saves time, and maintains a clean, standardized commit history that is easy to understand and trace back to project requirements.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commit-bot.helloWorld",
+        "title": "Hello World"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "eslint": "^9.32.0",
+    "typescript": "^5.9.2",
+    "ts-loader": "^9.5.2",
+    "webpack": "^5.101.0",
+    "webpack-cli": "^6.0.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
